@@ -1,0 +1,628 @@
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar{
+
+    position:sticky;
+
+    top:0;
+
+    width:270px;
+
+    min-width:270px;
+
+    max-width:270px;
+
+
+    height:100vh;
+
+
+    overflow-y:auto;
+
+    overflow-x:hidden;
+
+
+    display:flex;
+
+    flex-direction:column;
+
+
+    box-shadow:
+    8px 0 30px rgba(60,40,150,.18);
+
+
+    flex-shrink:0;
+
+}
+
+
+
+/* ==========================================
+   SIDEBAR SCROLLBAR
+========================================== */
+
+
+.sidebar::-webkit-scrollbar{
+
+    width:6px;
+
+}
+
+
+.sidebar::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+
+.sidebar::-webkit-scrollbar-thumb{
+
+    background:rgba(255,255,255,.35);
+
+    border-radius:20px;
+
+}
+
+
+
+
+
+/* ==========================================
+   BACKGROUND IMAGE
+========================================== */
+
+
+.sidebar-background{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+
+    width:270px;
+
+    height:100vh;
+
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+
+    animation:sidebarZoom 25s ease-in-out infinite alternate;
+
+
+    transform:scale(1);
+
+
+    z-index:0;
+
+
+    pointer-events:none;
+
+}
+
+
+
+
+
+/* ==========================================
+   GLASS OVERLAY
+========================================== */
+
+
+.sidebar-overlay{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+
+    width:270px;
+
+    height:100vh;
+
+
+    background:
+
+
+    linear-gradient(
+
+        180deg,
+
+        rgba(40,25,90,.78),
+
+        rgba(22,18,55,.88)
+
+    );
+
+
+    backdrop-filter:blur(4px);
+
+
+    z-index:1;
+
+
+    pointer-events:none;
+
+}
+
+
+
+
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+
+.sidebar-content{
+
+    position:relative;
+
+    z-index:5;
+
+
+    display:flex;
+
+    flex-direction:column;
+
+
+    min-height:100%;
+
+
+    padding:26px;
+
+
+}
+
+
+
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+
+.sidebar-header{
+
+    text-align:center;
+
+    margin-bottom:34px;
+
+}
+
+
+
+.sidebar-header h2{
+
+    margin:0;
+
+    color:#FFFFFF;
+
+    font-size:30px;
+
+    font-weight:700;
+
+    letter-spacing:.4px;
+
+    text-shadow:
+
+    0 3px 12px rgba(0,0,0,.35);
+
+}
+
+
+
+.sidebar-header p{
+
+    margin-top:8px;
+
+    color:rgba(255,255,255,.82);
+
+    font-size:14px;
+
+}
+
+
+
+
+
+/* ==========================================
+   PROFILE
+========================================== */
+
+
+.profile-card{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+
+    padding:18px;
+
+
+    border-radius:22px;
+
+
+    margin-bottom:30px;
+
+
+    background:
+
+    rgba(255,255,255,.12);
+
+
+    backdrop-filter:blur(12px);
+
+
+    border:
+
+    1px solid rgba(255,255,255,.18);
+
+}
+
+
+
+.profile-avatar{
+
+    width:58px;
+
+    height:58px;
+
+
+    border-radius:50%;
+
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+
+    font-size:28px;
+
+
+    color:white;
+
+
+    background:
+
+    rgba(255,255,255,.18);
+
+}
+
+
+
+.profile-details h5{
+
+    margin:0;
+
+
+    color:white;
+
+
+    font-size:15px;
+
+
+    font-weight:700;
+
+}
+
+
+
+.profile-details p{
+
+    margin-top:4px;
+
+    margin-bottom:0;
+
+
+    color:
+
+    rgba(255,255,255,.75);
+
+
+    font-size:12px;
+
+}
+
+
+
+
+
+/* ==========================================
+   MENU
+========================================== */
+
+
+.menu{
+
+    list-style:none;
+
+    margin:0;
+
+    padding:0;
+
+}
+
+
+
+.menu a{
+
+    text-decoration:none;
+
+}
+
+
+
+.menu li{
+
+    padding:16px 18px;
+
+
+    margin-bottom:12px;
+
+
+    border-radius:18px;
+
+
+    transition:.3s;
+
+
+    cursor:pointer;
+
+
+    background:transparent;
+
+}
+
+
+
+.menu li span{
+
+    color:
+
+    rgba(255,255,255,.88);
+
+
+    font-size:15px;
+
+
+    font-weight:600;
+
+}
+
+
+
+.menu li:hover{
+
+    transform:translateX(8px);
+
+
+    background:
+
+    rgba(255,255,255,.10);
+
+
+    backdrop-filter:blur(12px);
+
+}
+
+
+
+
+
+/* ==========================================
+   ACTIVE
+========================================== */
+
+
+.menu li.active{
+
+
+    background:
+
+    rgba(255,255,255,.18);
+
+
+    backdrop-filter:blur(16px);
+
+
+    border:
+
+    1px solid rgba(255,255,255,.22);
+
+
+    box-shadow:
+
+    0 8px 20px rgba(0,0,0,.15);
+
+}
+
+
+
+.menu li.active span{
+
+    color:white;
+
+
+    font-weight:700;
+
+}
+
+
+
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+
+.sidebar-footer{
+
+
+    margin-top:auto;
+
+
+    padding-top:22px;
+
+
+    border-top:
+
+    1px solid rgba(255,255,255,.15);
+
+
+    color:
+
+    rgba(255,255,255,.75);
+
+
+    font-size:13px;
+
+
+    text-align:center;
+
+}
+
+
+
+
+
+/* ==========================================
+   IMAGE ANIMATION
+========================================== */
+
+
+@keyframes sidebarZoom{
+
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+
+    100%{
+
+        transform:scale(1.10);
+
+    }
+
+
+}
+
+
+
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+
+@media(max-width:992px){
+
+
+    .sidebar{
+
+
+        width:240px;
+
+        min-width:240px;
+
+        max-width:240px;
+
+    }
+
+
+    .sidebar-background,
+    .sidebar-overlay{
+
+        width:240px;
+
+    }
+
+
+}
+
+
+
+
+
+@media(max-width:768px){
+
+
+    .sidebar{
+
+
+        position:relative;
+
+
+        width:100%;
+
+
+        min-width:100%;
+
+
+        max-width:100%;
+
+
+        height:auto;
+
+
+    }
+
+
+
+    .sidebar-background,
+    .sidebar-overlay{
+
+        width:100%;
+
+    }
+
+
+}
+
+
+
+
+
+/* ==========================================
+   GLOBAL OVERFLOW FIX
+========================================== */
+
+
+html,
+body,
+#root{
+
+    width:100%;
+
+    overflow-x:hidden;
+
+}
+
+
+
+*{
+
+    box-sizing:border-box;
+
+}
